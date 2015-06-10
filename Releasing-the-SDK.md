@@ -37,6 +37,7 @@ To do a release:
     git merge maven-release
     git branch -d maven-release
     git push
+    git push origin :maven-release   # delete the branch at GitHub that was pushed by the release plugin
     ```
 
 ---
