@@ -7,6 +7,7 @@ To do a release:
 
      ```sh
     cd currencycloud-java
+    checkout master
     git pull
     ```
 
