@@ -74,20 +74,3 @@ git push origin :maven-release     # delete the branch from GitHub
 git push origin :currencycloud-java-X.Y.Z   # remove the tag from GitHub; replace X.Y.Z with the actual version number
 ```
 
-### Maven settings file
-0. `$ touch ~/.m2/settings.xml`
-0. Update ~/.m2/settings.xml with the following structure
-```xml
-<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
-          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd">
-    <servers>
-        <server>
-            <id>ossrh</id>
-            <username>[sonatype-user]</username>
-            <password>[sonatype-password]</password>
-        </server>
-    </servers>
-</settings>
-```
-
