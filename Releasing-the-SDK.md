@@ -1,7 +1,26 @@
-
 This is intended for the SDK developers.
 
-To do a release:
+### Prerequisites
+
+0. The machine where this is done should have the following setup:
+   * The `gpg` tool installed and a key that is referenced in `pom.xml` configured.
+   * ~/.m2/settings.xml with the Sonatype credentials:
+
+        ```xml
+        <settings>
+            <servers>
+                <server>
+                    <id>ossrh</id>
+                    <username>[sonatype-user]</username>
+                    <password>[sonatype-password]</password>
+                </server>
+            </servers>
+        </settings>
+        ```
+
+0. There should be no SNAPSHOT dependencies in `pom.xml`
+
+### To do a release:
 
 0. Get the latest code.
 
