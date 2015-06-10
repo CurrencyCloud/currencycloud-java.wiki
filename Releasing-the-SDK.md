@@ -24,7 +24,7 @@ To do a release:
     ```
 
 0. Log in to [Sonatype Nexus](https://oss.sonatype.org).
-0. Click **Staging Profiles** under **Build Promotion** in the left navigation.
+0. Click **Staging Repositories** under **Build Promotion** in the left navigation.
 0. In the list in the main panel, find the staged repository (should be very recently updated, with a name resembling *comcurrencycloud-****).
 0. Click the **Close** button above the list; write eg. "Releasing CurrencyCloud-Java <version>" as the comment.
 0. Click the **Release** button above the list (click **Refresh** if **Release** is disbled); make sure "Automatically drop" is checked; write eg. "Releasing CurrencyCloud-Java <version>" as the comment.
