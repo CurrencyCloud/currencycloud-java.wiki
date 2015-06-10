@@ -20,7 +20,7 @@ To do a release:
 
     ```sh
     mvn release:prepare  # Use default values for versions and tag when prompted. This will also create a tag and push to GitHub.
-    mvn release:perform  # todo: not sure where to provide the GPG passphrase; it might be required here: -Darguments=-Dgpg.passphrase=thephrase
+    mvn release:perform  # This will ask for the GPG passphrase the first time it is run.
     ```
 
 0. Log in to [Sonatype Nexus](https://oss.sonatype.org).
