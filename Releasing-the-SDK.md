@@ -2,7 +2,7 @@ This is intended for the SDK developers.
 
 ### Prerequisites
 
-0. The machine where this is done should have the following setup:
+The machine where this is done should have the following setup:
    * The `gpg` tool installed and a key that is referenced in `pom.xml` configured.
    * ~/.m2/settings.xml with the Sonatype credentials:
 
@@ -18,8 +18,6 @@ This is intended for the SDK developers.
         </settings>
         ```
 
-0. There should be no SNAPSHOT dependencies in `pom.xml`
-
 ### To do a release:
 
 0. Get the latest code.
@@ -31,6 +29,12 @@ This is intended for the SDK developers.
     ```
 
 0. Make sure there are no uncommited changes: `git status`. (If there are: commit, stash or revert them.)
+0. Make sure there are no SNAPSHOT dependencies in `pom.xml`:
+
+    ```sh
+    cat pom.xml | grep SNAPSHOT   # this should output exactly one SHAPSHOT version: this library's.
+    ```
+
 0. Work on a new branch `maven-release` for easier revert when anything goes wrong (optional): 
 
     ````git checkout -b maven-release````
