@@ -67,14 +67,15 @@ The machine where this is done should have the following setup:
 
 ### If it fails
 
-If anything goes wrong in point 4. above, do this to clean up (assuming the `maven-release` branch was used; otherwise it's a bit more complicated):
+If anything goes wrong when doing `mvn release` above, you can either:
+* fix the problem and re-run the `mvn` command (it should pick up from where it failed), or
+* do this to clean up (assuming the `maven-release` branch was used; otherwise it's a bit more complicated) and start over:
 
-```sh
-mvn release:clean
-git checkout master
-git branch -D maven-release    # delete the branch
-git tag -d currencycloud-java-X.Y.Z  # delete the tag; replace X.Y.Z with the actual version number
-git push origin :maven-release     # delete the branch from GitHub
-git push origin :currencycloud-java-X.Y.Z   # remove the tag from GitHub; replace X.Y.Z with the actual version number
-```
-
+    ```sh
+    mvn release:clean
+    git checkout master
+    git branch -D maven-release    # delete the branch
+    git tag -d currencycloud-java-X.Y.Z  # delete the tag; replace X.Y.Z with the actual version number
+    git push origin :maven-release     # delete the branch from GitHub
+    git push origin :currencycloud-java-X.Y.Z   # remove the tag from GitHub; replace X.Y.Z with the actual version number
+    ```
