@@ -35,7 +35,7 @@ The machine where this is done should have the following setup:
     cat pom.xml | grep SNAPSHOT   # this should output exactly one SHAPSHOT version: this library's.
     ```
 
-0. Work on a new branch `maven-release` for easier revert when anything goes wrong (optional): 
+0. Work on a new branch `maven-release`. This is optional. It will make reverting easier if anything goes wrong, but adds one additional clean-up step at the end: 
 
     ````git checkout -b maven-release````
 
@@ -53,7 +53,7 @@ The machine where this is done should have the following setup:
 0. Click the **Release** button above the list (click **Refresh** if **Release** is disbled); make sure "Automatically drop" is checked; write eg. "Releasing CurrencyCloud-Java <version>" as the comment.
 0. Hurrah, the release is done!
 0. Just to be sure, check if the latest release is available at [here](https://oss.sonatype.org/content/repositories/releases/com/currencycloud/currencycloud-java/currencycloud-java/).
-0. Clean up (if you worked on a new `release` branch), wrap up:
+0. Clean up & wrap up (if you worked on a new `release` branch; otherwise just skip this entirely):
 
     ```sh
     git checkout master
