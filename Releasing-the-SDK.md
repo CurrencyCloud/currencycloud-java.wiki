@@ -108,7 +108,7 @@ If anything goes wrong when doing `mvn release` above, you can either:
     git push origin :maven-release     # delete the branch from GitHub
     git push origin :currencycloud-java-X.Y.Z   # remove the tag from GitHub; replace X.Y.Z with the actual version number
     ```
-* If you receive a `Inappropriate ioctl for device` error during the release process, ensure you have directed the `gpg` terminal output correctly using the following command:
+* If you receive a [`Inappropriate ioctl for device`](https://github.com/keybase/keybase-issues/issues/1712) error during the release process, ensure you have directed the `gpg` terminal output correctly using the following command:
     ```sh
     export GPG_TTY=$(tty)
     ```
