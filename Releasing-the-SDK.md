@@ -3,8 +3,30 @@ This is intended for the SDK developers.
 ### Prerequisites
 
 The machine where this is done should have the following setup:
-   * The `gpg` tool installed and a key that is referenced in `pom.xml` configured.
-   * ~/.m2/settings.xml with the Sonatype credentials:
+   * The `gpg` tool installed and configured as per the following [GitHub article](https://help.github.com/articles/generating-a-new-gpg-key/). 
+   * A `gpg` key has been generated and distributed to the relevant key servers
+   * The `gpg` key is linked to your GitHub account as per the following [GitHub article](https://help.github.com/articles/adding-a-new-gpg-key-to-your-github-account/).
+   * The installed `gpg` key is referenced in `pom.xml` in the `plugins` section.
+        ```xml
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-gpg-plugin</artifactId>
+            <version>1.6</version>
+            <executions>
+               <execution>
+                    <id>sign-artifacts</id>
+                    <phase>verify</phase>
+                    <goals>
+                       <goal>sign</goal>
+                    </goals>
+               </execution>
+            </executions>
+            <configuration>
+               <keyname>[user] &lt;[email address]&gt;</keyname>
+            </configuration>
+        </plugin>
+        ```
+   * ~/.m2/settings.xml with the Sonatype credentials and your GitHub credentials:
 
         ```xml
         <settings>
@@ -13,6 +35,10 @@ The machine where this is done should have the following setup:
                     <id>ossrh</id>
                     <username>[sonatype-user]</username>
                     <password>[sonatype-password]</password>
+                </server>
+                <server>
+                    <id>github</id>
+                    <password>[github-token]</password>
                 </server>
             </servers>
         </settings>
@@ -78,4 +104,8 @@ If anything goes wrong when doing `mvn release` above, you can either:
     git tag -d currencycloud-java-X.Y.Z  # delete the tag; replace X.Y.Z with the actual version number
     git push origin :maven-release     # delete the branch from GitHub
     git push origin :currencycloud-java-X.Y.Z   # remove the tag from GitHub; replace X.Y.Z with the actual version number
+    ```
+* If you receive a `Inappropriate ioctl for device` error during the release process, ensure you have directed the `gpg` terminal output correctly using the following command:
+    ```sh
+    export GPG_TTY=$(tty)
     ```
