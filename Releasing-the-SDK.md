@@ -5,6 +5,9 @@ This is intended for the SDK developers.
 The machine where this is done should have the following setup:
    * The `gpg` tool installed and configured as per the following [GitHub article](https://help.github.com/articles/generating-a-new-gpg-key/). 
    * A `gpg` key has been generated and distributed to the relevant key servers
+        ```sh
+        gpg --keyserver keyserver.ubuntu.com --send-key [uid]
+        ```
    * The `gpg` key is linked to your GitHub account as per the following [GitHub article](https://help.github.com/articles/adding-a-new-gpg-key-to-your-github-account/).
    * The installed `gpg` key is referenced in `pom.xml` in the `plugins` section.
         ```xml
