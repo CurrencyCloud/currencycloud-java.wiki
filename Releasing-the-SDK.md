@@ -53,7 +53,7 @@ The machine where this is done should have the following setup:
 
      ```sh
     cd currencycloud-java
-    checkout master
+    git checkout master
     git pull
     ```
 
